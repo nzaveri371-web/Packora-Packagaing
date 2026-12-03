@@ -1,0 +1,210 @@
+{
+  "entities": {
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "A B2B packaging quotation or product enquiry submitted by a prospective customer.",
+      "type": "object",
+      "properties": {
+        "referenceId": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^PKR-[0-9]{4}-[A-Z0-9]{4,8}$",
+          "description": "Unique human-readable enquiry reference code."
+        },
+        "enquiryType": {
+          "type": "string",
+          "enum": [
+            "quote_wizard",
+            "corrugated_product",
+            "mono_carton_product",
+            "custom_packaging",
+            "bulk_procurement",
+            "quick_enquiry",
+            "contact"
+          ]
+        },
+        "category": { "type": "string", "maxLength": 64 },
+        "productType": { "type": "string", "maxLength": 120 },
+        "quantity": { "type": "string", "maxLength": 64 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "businessName": { "type": "string", "maxLength": 160 },
+        "mobile": { "type": "string", "minLength": 7, "maxLength": 25 },
+        "whatsapp": { "type": "string", "maxLength": 25 },
+        "email": { "type": "string", "maxLength": 160 },
+        "city": { "type": "string", "maxLength": 100 },
+        "state": { "type": "string", "maxLength": 100 },
+        "pincode": { "type": "string", "maxLength": 20 },
+        "additionalNotes": { "type": "string", "maxLength": 2500 },
+        "specifications": { "type": "object" },
+        "attachments": { "type": "array" },
+        "leadSource": {
+          "type": "string",
+          "enum": [
+            "Google Organic",
+            "Google Ads",
+            "Meta Ads",
+            "Instagram",
+            "Direct",
+            "Referral",
+            "WhatsApp",
+            "Other"
+          ]
+        },
+        "utmSource": { "type": "string", "maxLength": 120 },
+        "utmMedium": { "type": "string", "maxLength": 120 },
+        "utmCampaign": { "type": "string", "maxLength": 120 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "New",
+            "Contacted",
+            "Requirement Received",
+            "Quotation Sent",
+            "Negotiation",
+            "Confirmed",
+            "Closed",
+            "Lost"
+          ]
+        },
+        "internalNotes": { "type": "string", "maxLength": 3000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "referenceId",
+        "enquiryType",
+        "category",
+        "productType",
+        "quantity",
+        "fullName",
+        "businessName",
+        "mobile",
+        "whatsapp",
+        "email",
+        "city",
+        "state",
+        "pincode",
+        "additionalNotes",
+        "specifications",
+        "attachments",
+        "leadSource",
+        "utmSource",
+        "utmMedium",
+        "utmCampaign",
+        "status",
+        "internalNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Packaging catalog item for Corrugated Boxes or Mono Cartons.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 120, "pattern": "^[a-z0-9-]+$" },
+        "category": { "type": "string", "enum": ["corrugated", "mono_carton"] },
+        "shortDescription": { "type": "string", "maxLength": 300 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "specifications": { "type": "string", "maxLength": 500 },
+        "applications": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "isVisible": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "slug",
+        "category",
+        "shortDescription",
+        "description",
+        "specifications",
+        "applications",
+        "imageUrl",
+        "isVisible",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Admin-managed website copy, contact details, WhatsApp configuration, FAQs, and tracking IDs.",
+      "type": "object",
+      "properties": {
+        "heroHeadline": { "type": "string", "maxLength": 160 },
+        "heroSubheadline": { "type": "string", "maxLength": 400 },
+        "heroSupportingText": { "type": "string", "maxLength": 400 },
+        "aboutHeadline": { "type": "string", "maxLength": 200 },
+        "aboutStory": { "type": "string", "maxLength": 3000 },
+        "contactPhone": { "type": "string", "maxLength": 40 },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "contactAddress": { "type": "string", "maxLength": 400 },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "linkedinUrl": { "type": "string", "maxLength": 300 },
+        "businessHours": { "type": "string", "maxLength": 160 },
+        "ga4Id": { "type": "string", "maxLength": 64 },
+        "gtmId": { "type": "string", "maxLength": 64 },
+        "metaPixelId": { "type": "string", "maxLength": 64 },
+        "googleAdsId": { "type": "string", "maxLength": 64 },
+        "faqs": { "type": "array" },
+        "testimonials": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "heroHeadline",
+        "heroSubheadline",
+        "heroSupportingText",
+        "aboutHeadline",
+        "aboutStory",
+        "contactPhone",
+        "contactEmail",
+        "contactAddress",
+        "whatsappNumber",
+        "instagramUrl",
+        "linkedinUrl",
+        "businessHours",
+        "ga4Id",
+        "gtmId",
+        "metaPixelId",
+        "googleAdsId",
+        "faqs",
+        "testimonials",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized admin record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Customer B2B packaging enquiries and quote requests (public create, admin-only read/update/delete)."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Packaging catalog items visible on the storefront and manageable by admins."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Publicly readable site configuration stored at settings/site, writable only by admins."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin role registry managed exclusively by the bootstrapped admin."
+    }
+  }
+}
